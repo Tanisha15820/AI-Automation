@@ -10,7 +10,6 @@ const HomePage = () => {
   const [darkMode, setDarkMode] = useState(true);
   const [showTop, setShowTop] = useState(false);
 
-  // Dark mode toggle
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add("dark");
@@ -34,51 +33,46 @@ const HomePage = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-all duration-300">
+   <div className="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-all duration-300">
 
-      {/* Floating Menu Icon */}
-      <div className="fixed top-6 right-6 z-50 h-12 w-12 flex items-center justify-center border border-gray-600 rounded-full bg-white/70 dark:bg-black/40
-text-black dark:text-white backdrop-blur-md hover:scale-105 transition">
-        <MenuIcon />
-      </div>
+  {/* Container */}
+  <div className="max-w-[1250px] mx-auto px-6">
 
-      {/* Container */}
-      <div className="max-w-[1250px] mx-auto px-6">
+    {/* Navbar */}
+    <div className="flex items-center justify-between py-8">
+  <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold whitespace-nowrap">Dev V Trivedi</h1>
 
-        {/* Navbar */}
-        <div className="flex items-center justify-between py-4">
-          <h1 className="text-xl font-semibold">Dev V Trivedi</h1>
+  <div className="flex items-center gap-4 mr-10">
 
-          <div className="flex items-center gap-4">
+    {/* Theme Toggle */}
+    <button
+      onClick={() => setDarkMode(!darkMode)}
+      className="h-12 w-12 flex items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition">
+      {darkMode ? <LightModeIcon /> : <DarkModeIcon />}
+    </button>
 
-            {/* Theme Toggle */}
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="h-12 w-12 flex items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition"
-            >
-              {darkMode ? <LightModeIcon /> : <DarkModeIcon />}
-            </button>
+    <div className="md:hidden h-12 w-12 flex items-center justify-center border border-gray-600 rounded-full bg-white/70 dark:bg-black/40 backdrop-blur-md hover:scale-105 transition">
+      <MenuIcon />
+    </div>
 
-            {/* Say Hello */}
-            <button className="bg-black dark:bg-white text-white dark:text-black px-6 h-12 rounded-full text-sm flex items-center">
-              Say Hello ↗
-            </button>
-          </div>
-        </div>
+    <button className="hidden md:flex bg-black dark:bg-white text-white dark:text-black px-6 h-12 font-bold rounded-full text-lg items-center">
+      Say Hello <CallMadeIcon />
+    </button>
 
-        {/* ================= HERO ================= */}
+    <div className="hidden md:flex h-12 w-12 items-center justify-center border border-gray-600 rounded-full bg-white/70 dark:bg-black/40 backdrop-blur-md hover:scale-105 transition">
+      <MenuIcon />
+    </div>
+
+  </div>
+</div>
+ 
         <div className="relative rounded-[40px] overflow-hidden">
 
-         <video
-  autoPlay
-  loop
-  muted
-  playsInline
-  className="w-full h-[320px] md:h-[480px] object-cover opacity-80"
->
-  <source src="/videos/hero-new.mp4" type="video/mp4" />
-</video>
-          {/* Overlay */}
+         <video autoPlay loop muted playsInline
+           className="w-full h-[320px] md:h-[480px] object-cover opacity-80">
+         <source src="/videos/hero-new.mp4" type="video/mp4" />
+         </video>
+
           <div className="absolute inset-0 z-10 flex flex-col justify-between p-8 md:p-14">
 
             {/* Gradient */}
@@ -118,12 +112,15 @@ text-black dark:text-white backdrop-blur-md hover:scale-105 transition">
                 </div>
 
                 {/* Moving Text */}
-                <div className="overflow-hidden">
-                  <div className="marquee text-[80px] md:text-[140px] font-extrabold leading-none text-white/90 flex gap-12">
-                    <span>Engineer ✦ AI Automation ✦</span>
-                    <span>Engineer ✦ AI Automation ✦</span>
-                  </div>
-                </div>
+             <div className="overflow-hidden">
+  <div className="marquee 
+    text-[40px] sm:text-[60px] md:text-[100px] lg:text-[140px] 
+    font-extrabold leading-none text-white/90 flex gap-12 whitespace-nowrap"
+  >
+    <span>Engineer ✦ AI Automation ✦</span>
+    <span>Engineer ✦ AI Automation ✦</span>
+  </div>
+</div>
               </div>
 
               {/* Right Circle */}
@@ -147,7 +144,7 @@ text-black dark:text-white backdrop-blur-md hover:scale-105 transition">
           <p>Scroll for more ↓</p>
         </div>
 
-        {/* ================= ABOUT ================= */}
+        {/*ABOUT */}
         <div className="mt-24 grid md:grid-cols-2 gap-10 items-center">
 
           {/* Left */}
@@ -213,7 +210,7 @@ text-black dark:text-white backdrop-blur-md hover:scale-105 transition">
     <NorthOutlinedIcon className="text-3xl" />
   </button>
 )}
-{/* ===== PREMIUM TECH STRIP ===== */}
+{/*PREMIUM TECH STRIP*/}
 <div className="mt-14">
 
   {/* Top thin line */}
