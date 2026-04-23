@@ -69,17 +69,18 @@
   animation-play-state: paused;
 }
 
-/* Smooth card hover */
 .card {
   transition: all 0.4s ease;
 }
 
-/* Slight lift on hover */
 .card:hover {
   transform: translateY(-8px);
 }
 
-/* Optional glow effect */
 .card:hover {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  cursor: none;
 }
