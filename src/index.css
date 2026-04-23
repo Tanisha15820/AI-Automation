@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 25s linear infinite;
+}
+
+.ticker-wrapper {
+  overflow: hidden;
+  position: relative;
+  padding: 20px 0;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.ticker-track {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+
+  animation: scrollSmooth 40s linear infinite;
+
+  font-size: 25px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.25); /* 👈 subtle like image */
+}
+
+.ticker-track span {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dot {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes scrollSmooth {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track span:hover {
+  color: rgba(255, 255, 255, 0.6);
+  transition: 0.3s;
+}
+
+.ticker-wrapper:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Smooth card hover */
+.card {
+  transition: all 0.4s ease;
+}
+
+/* Slight lift on hover */
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* Optional glow effect */
+.card:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
