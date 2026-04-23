@@ -3,6 +3,7 @@ import LightModeIcon from "@mui/icons-material/LightMode";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import MenuIcon from "@mui/icons-material/Menu";
 import NorthOutlinedIcon from '@mui/icons-material/NorthOutlined';
+import CallMadeIcon from "@mui/icons-material/CallMade";
 import "../index.css";
 
 const HomePage = () => {
@@ -36,7 +37,8 @@ const HomePage = () => {
     <div className="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-all duration-300">
 
       {/* Floating Menu Icon */}
-      <div className="fixed top-6 right-6 z-50 h-12 w-12 flex items-center justify-center border border-gray-600 rounded-full bg-black/40 backdrop-blur-md hover:scale-105 transition">
+      <div className="fixed top-6 right-6 z-50 h-12 w-12 flex items-center justify-center border border-gray-600 rounded-full bg-white/70 dark:bg-black/40
+text-black dark:text-white backdrop-blur-md hover:scale-105 transition">
         <MenuIcon />
       </div>
 
@@ -80,7 +82,8 @@ const HomePage = () => {
           <div className="absolute inset-0 z-10 flex flex-col justify-between p-8 md:p-14">
 
             {/* Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/70"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/20 to-white/60 
+               dark:from-black/40 dark:via-black/20 dark:to-black/70"></div>
 
             {/* Top Grid */}
             <div className="relative grid grid-cols-2 gap-x-16 gap-y-2 max-w-md text-white/90">
@@ -149,7 +152,7 @@ const HomePage = () => {
 
           {/* Left */}
           <div>
-  <p className="text-white font-bold uppercase text-md mb-4 tracking-wide">
+  <p className="text-black dark:text-white font-bold uppercase text-md mb-4 tracking-wide">
     About Me
   </p>
 
@@ -161,21 +164,21 @@ const HomePage = () => {
     </span>
   </h1>
 
-  <p className="mt-8 text-gray-400 text-2xl leading-relaxed max-w-xl ">
+  <p className="mt-8 text-gray-600 dark:text-gray-400 text-2xl leading-relaxed max-w-xl ">
     I am an{" "}
-    <span className="text-white font-semibold">
+    <span className="text-black dark:text-white font-semibold">
       AI & Automation Engineer
     </span>{" "}
     and{" "}
-    <span className="text-white font-semibold">
+    <span className="text-black dark:text-white font-semibold">
       Tech Entrepreneur
     </span>{" "}
     based in Hyderabad, India. Founder of{" "}
-    <span className="text-white font-semibold">
+    <span className="text-black dark:text-white font-semibold">
       Apxero
     </span>{" "}
     and{" "}
-    <span className="text-white font-semibold">
+    <span className="text-black dark:text-white font-semibold">
       Hikari Webworks
     </span>.
   </p>
@@ -204,8 +207,7 @@ const HomePage = () => {
   <button
     onClick={scrollToTop}
     className="fixed bottom-6 right-6 z-50 h-16 w-16 flex items-center justify-center rounded-full 
-               bg-gray-600 text-white 
-               hover:bg-white hover:text-black 
+               bg-black text-white dark:bg-gray-600 hover:bg-gray-800 dark:hover:bg-white hover:text-white dark:hover:text-black
                shadow-lg hover:scale-110 transition"
   >
     <NorthOutlinedIcon className="text-3xl" />
@@ -287,13 +289,14 @@ const HomePage = () => {
     </div>
 
     {/* RIGHT CARD */}
-    <div className="group relative bg-[#0c0c0c] border border-white/10 rounded-[50px] px-12 h-[480px] overflow-hidden">
+    <div className="group relative bg-gray-100 dark:bg-[#0c0c0c] 
+border border-gray-300 dark:border-white/10 rounded-[50px] px-12 h-[480px] overflow-hidden">
 
       {/* TEXT */}
       <div className="absolute left-12 top-1/2 -translate-y-1/2 z-10">
-        <h1 className="text-[80px] font-bold text-white leading-none">100%</h1>
+        <h1 className="text-[80px] font-bold text-black dark:text-white leading-none">100%</h1>
 
-        <p className="text-gray-400 text-lg mt-4">
+        <p className="text-gray-600 dark:text-gray-400 text-lg mt-4">
           Customer satisfaction
         </p>
 
@@ -375,134 +378,393 @@ const HomePage = () => {
 </div>
 
 {/* ===== SELECTED WORKS ===== */}
-<div className="bg-black text-white py-32">
+<div className="bg-white dark:bg-black text-black dark:text-white py-16 md:py-32">
 
-  <div className="max-w-[1500px] mx-auto px-16 grid grid-cols-1 md:grid-cols-[38%_62%] gap-0">
+  <div className="max-w-[1500px] mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-[38%_62%] gap-16 lg:gap-0">
 
     {/* LEFT SIDE */}
-    <div className="sticky top-32 h-fit">
-      <h1 className="text-[122px] leading-[0.9] font-bold tracking-tight">
+    <div className="lg:sticky lg:top-32 h-fit">
+
+      <h1 className="text-5xl md:text-7xl lg:text-[122px] leading-[0.9] font-bold tracking-tight">
         Selected <br /> Works
       </h1>
 
-      <p className="mt-8 text-gray-500 max-w-[320px] text-xl leading-relaxed">
-        Distinctive digital experiences engineered for impact. 
-        A showcase of technical precision and creative direction.
+      <p className="mt-6 md:mt-8 text-gray-600 dark:text-gray-500 max-w-[320px] text-base md:text-xl leading-relaxed">
+        Distinctive digital experiences engineered for impact. A showcase of technical precision and creative direction.
       </p>
 
-      <div className="mt-10 text-sm text-gray-400 flex items-center gap-2 cursor-pointer hover:text-white transition">
+      <div className="mt-6 md:mt-10 text-sm text-gray-400 flex items-center gap-2 cursor-pointer hover:text-white transition">
         View Archive
         <span>↗</span>
       </div>
+
     </div>
 
     {/* RIGHT SIDE */}
-    <div className="flex flex-col gap-20">
+    <div className="flex flex-col gap-16 md:gap-24 lg:gap-32">
 
       {/* CARD */}
       <div className="group relative">
 
-         <div className="rounded-[40px] overflow-hidden">
-  <div className="rounded-[30px] overflow-hidden bg-black shadow-2xl">
+<div className="rounded-[40px] overflow-hidden relative">
+
+  {/* Image */}
+  <div className="rounded-[30px] overflow-hidden bg-gray-200 dark:bg-black shadow-2xl">
     <img
       src="/images/apxero.png"
       alt="project"
-      className="w-full h-[500px] object-cover group-hover:scale-105 transition duration-500"
+      className="w-full h-[500px] object-cover transition duration-500"
     />
   </div>
+
+  {/* Buttons Row (always visible, bottom-left) */}
+  <div className="absolute bottom-6 left-6 flex gap-3 flex-wrap">
+
+    {[
+      { name: "Next.js", link: "#" },
+      { name: "Supabase", link: "#" },
+      { name: "AI Agents", link: "#" },
+      { name: "Auth", link: "#" }
+    ].map((item, i) => (
+   <a
+  key={i}
+  href="https://apxero.dev/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-4 py-2 text-sm rounded-full 
+             bg-gray-600 dark:bg-gray-700 
+             text-white 
+             backdrop-blur-md
+             border border-white/10 
+             transition duration-300
+             hover:bg-white hover:text-black 
+             dark:hover:bg-white dark:hover:text-black
+             hover:scale-105"
+>
+  {item.name}
+</a>
+    ))}
+
+  </div>
+
 </div>
 
-        <div className="mt-6">
-          <h2 className="text-4xl font-semibold tracking-tight">Apxero</h2>
-          <p className="text-gray-500 mt-2 max-w-[500px]">
-            Intelligent career assistance platform evolving from resume building to full career lifecycle management
-          </p>
-        </div>
+        <div className="mt-6 flex items-start justify-between">
+
+  {/* Left text */}
+  <div>
+    <h2 className="text-5xl font-semibold tracking-tight">
+      Apxero
+    </h2>
+
+    <p className="text-gray-400 mt-3 max-w-[600px] text-lg">
+      Intelligent career assistance platform evolving from resume building to full career lifecycle management
+    </p>
+  </div>
+
+  {/* Arrow button */}
+  <a
+    href="https://apxero.dev/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="ml-4 flex items-center justify-center w-12 h-12 rounded-full 
+               bg-black text-white dark:bg-white dark:text-black
+               transition duration-300 
+               hover:bg-white hover:text-black 
+               dark:hover:bg-black dark:hover:text-white
+               border border-white/10"
+  >
+    <CallMadeIcon />
+  </a>
+
+</div>
       </div>
 
       {/* CARD */}
      <div className="group relative">
 
-         <div className="rounded-[40px] overflow-hidden">
-  <div className="rounded-[30px] overflow-hidden bg-black shadow-2xl">
+        <div className="rounded-[40px] overflow-hidden relative">
+
+  {/* Image */}
+  <div className="rounded-[30px] overflow-hidden bg-gray-200 dark:bg-black shadow-2xl">
     <img
       src="/images/hikari.png"
       alt="project"
-      className="w-full h-[500px] object-cover group-hover:scale-105 transition duration-500"
+      className="w-full h-[500px] object-cover transition duration-500"
     />
   </div>
+
+  {/* Buttons (bottom-left, always visible) */}
+  <div className="absolute bottom-6 left-6 flex gap-3 flex-wrap">
+
+    {["Agency", "3D Web", "Automation", "CRM"].map((name, i) => (
+      <a
+        key={i}
+        href="http://hikariwebworks.studio/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="px-4 py-2 text-sm rounded-full 
+                   bg-gray-600 dark:bg-gray-700 
+                   text-white 
+                   backdrop-blur-md
+                   border border-white/10 
+                   transition duration-300
+                   hover:bg-white hover:text-black 
+                   dark:hover:bg-white dark:hover:text-black
+                   hover:scale-105"
+      >
+        {name}
+      </a>
+    ))}
+
+  </div>
+
 </div>
 
-        <div className="mt-6">
-          <h2 className="text-4xl font-semibold tracking-tight">Hikari Webworks</h2>
-          <p className="text-gray-500 mt-2 max-w-[500px]">
-            Full-service digital agency infrastructure including custom CRM, client portals, and automated lead pipelines.
-          </p>
-        </div>
+        <div className="mt-6 flex items-start justify-between">
+
+  {/* Left text */}
+  <div>
+    <h2 className="text-5xl font-semibold tracking-tight">
+      Hikari Webworks
+    </h2>
+
+    <p className="text-gray-400 mt-3 max-w-[600px] text-lg">
+      Full-service digital agency infrastructure including custom CRM, client portals, and automated lead pipelines.
+    </p>
+  </div>
+
+  {/* Arrow button */}
+  <a
+    href="http://hikariwebworks.studio/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="ml-4 flex items-center justify-center w-12 h-12 rounded-full 
+               bg-black text-white dark:bg-white dark:text-black
+               transition duration-300 
+               hover:bg-white hover:text-black 
+               dark:hover:bg-black dark:hover:text-white
+               border border-white/10"
+  >
+    <CallMadeIcon />
+  </a>
+
+</div>
       </div>
 
 
       {/* CARD */}
       <div className="group relative">
 
-         <div className="rounded-[40px] overflow-hidden">
-  <div className="rounded-[30px] overflow-hidden bg-black shadow-2xl">
+        <div className="rounded-[40px] overflow-hidden relative">
+
+  {/* Image */}
+  <div className="rounded-[30px] overflow-hidden bg-gray-200 dark:bg-black shadow-2xl">
     <img
       src="/images/crm.png"
       alt="project"
-      className="w-full h-[500px] object-cover group-hover:scale-105 transition duration-500"
+      className="w-full h-[500px] object-cover transition duration-500"
     />
   </div>
+
+  {/* Buttons */}
+  <div className="absolute bottom-6 left-6 flex gap-3 flex-wrap">
+
+    {["React", "PostgreSQL", "Analytics", "Dashboard"].map((name, i) => (
+      <a
+        key={i}
+        href="https://crm.hikariwebworks.studio/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="px-4 py-2 text-sm rounded-full 
+                   bg-gray-600 dark:bg-gray-700 
+                   text-white 
+                   backdrop-blur-md
+                   border border-white/10 
+                   transition duration-300
+                   hover:bg-white hover:text-black 
+                   dark:hover:bg-white dark:hover:text-black
+                   hover:scale-105"
+      >
+        {name}
+      </a>
+    ))}
+
+  </div>
+
 </div>
 
-        <div className="mt-6">
-          <h2 className="text-4xl font-semibold tracking-tight">Enterprise CRM</h2>
-          <p className="text-gray-500 mt-2 max-w-[500px]">
-            Custom-built CRM for agency operations featuring pipeline visualization, automated workflows, and business analytics.
-          </p>
-        </div>
+        <div className="mt-6 flex items-start justify-between">
+
+  {/* Left text */}
+  <div>
+    <h2 className="text-5xl font-semibold tracking-tight">
+      Enterprise CRM
+    </h2>
+
+    <p className="text-gray-400 mt-3 max-w-[600px] text-lg">
+      Custom-built CRM for agency operations featuring pipeline visualization, automated workflows, and business analytics.
+    </p>
+  </div>
+
+  {/* Arrow button */}
+  <a
+    href="https://crm.hikariwebworks.studio/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="ml-4 flex items-center justify-center w-12 h-12 rounded-full 
+               bg-black text-white dark:bg-white dark:text-black
+               transition duration-300 
+               hover:bg-white hover:text-black 
+               dark:hover:bg-black dark:hover:text-white
+               border border-white/10"
+  >
+    <CallMadeIcon />
+  </a>
+
+</div>
       </div>
 
        {/* CARD */}
       <div className="group relative">
 
-         <div className="rounded-[40px] overflow-hidden">
-  <div className="rounded-[30px] overflow-hidden bg-black shadow-2xl">
+         <div className="rounded-[40px] overflow-hidden relative">
+
+  {/* Image */}
+  <div className="rounded-[30px] overflow-hidden bg-gray-200 dark:bg-black shadow-2xl">
     <img
       src="/images/quora-automation.png"
       alt="project"
-      className="w-full h-[500px] object-cover group-hover:scale-105 transition duration-500"
+      className="w-full h-[500px] object-cover transition duration-500"
     />
   </div>
-</div>
 
-        <div className="mt-6">
-          <h2 className="text-4xl font-semibold tracking-tight">Quora Automation</h2>
-          <p className="text-gray-500 mt-2 max-w-[500px]">
-            Advanced Python system for intelligent engagement with anti-detection fingerprinting and AI-powered interaction.
-          </p>
-        </div>
+  {/* Buttons */}
+  <div className="absolute bottom-6 left-6 flex gap-3 flex-wrap">
+
+    {["Python", "Selenium", "Anti-Detect", "AI APIs"].map((name, i) => (
+      <a
+        key={i}
+        href="https://www.youtube.com/watch?v=9GrFF-YfBYQ"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="px-4 py-2 text-sm rounded-full 
+                   bg-gray-600 dark:bg-gray-700 
+                   text-white 
+                   backdrop-blur-md
+                   border border-white/10 
+                   transition duration-300
+                   hover:bg-white hover:text-black 
+                   dark:hover:bg-white dark:hover:text-black
+                   hover:scale-105"
+      >
+        {name}
+      </a>
+    ))}
+
+  </div>
+
+</div>
+        <div className="mt-6 flex items-start justify-between">
+
+  {/* Left text */}
+  <div>
+    <h2 className="text-5xl font-semibold tracking-tight">
+      Quora Automation
+    </h2>
+
+    <p className="text-gray-400 mt-3 max-w-[600px] text-lg">
+      Advanced Python system for intelligent engagement with anti-detection fingerprinting and AI-powered interaction.
+    </p>
+  </div>
+
+  {/* Arrow button */}
+  <a
+    href="https://www.youtube.com/watch?v=9GrFF-YfBYQ"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="ml-4 flex items-center justify-center w-12 h-12 rounded-full 
+               bg-black text-white dark:bg-white dark:text-black
+               transition duration-300 
+               hover:bg-white hover:text-black 
+               dark:hover:bg-black dark:hover:text-white
+               border border-white/10"
+  >
+    <CallMadeIcon />
+  </a>
+
+</div>
       </div>
 
        {/* CARD */}
       <div className="group relative">
 
-         <div className="rounded-[40px] overflow-hidden">
-  <div className="rounded-[30px] overflow-hidden bg-black shadow-2xl">
+        <div className="rounded-[40px] overflow-hidden relative">
+
+  {/* Image */}
+  <div className="rounded-[30px] overflow-hidden bg-gray-200 dark:bg-black shadow-2xl">
     <img
       src="/images/rezumex.png"
       alt="project"
-      className="w-full h-[500px] object-cover group-hover:scale-105 transition duration-500"
+      className="w-full h-[500px] object-cover transition duration-500"
     />
   </div>
+
+  {/* Buttons */}
+  <div className="absolute bottom-6 left-6 flex gap-3 flex-wrap">
+
+    {["SaaS", "OpenAI", "PDF Processing", "Stripe"].map((name, i) => (
+      <a
+        key={i}
+        href="https://rezumex.devtrivedi.me/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="px-4 py-2 text-sm rounded-full 
+                   bg-gray-600 dark:bg-gray-700 
+                   text-white 
+                   backdrop-blur-md
+                   border border-white/10 
+                   transition duration-300
+                   hover:bg-white hover:text-black 
+                   dark:hover:bg-white dark:hover:text-black
+                   hover:scale-105"
+      >
+        {name}
+      </a>
+    ))}
+
+  </div>
+
 </div>
 
-        <div className="mt-6">
-          <h2 className="text-4xl font-semibold tracking-tight">Rezumex</h2>
-          <p className="text-gray-500 mt-2 max-w-[500px]">
-           First-gen AI resume builder with ATS compatibility checking and real-time content optimization.
-          </p>
-        </div>
+      <div className="mt-6 flex items-start justify-between">
+
+  {/* Left text */}
+  <div>
+    <h2 className="text-5xl font-semibold tracking-tight">
+      Rezumex
+    </h2>
+
+    <p className="text-gray-400 mt-3 max-w-[600px] text-lg">
+      First-gen AI resume builder with ATS compatibility checking and real-time content optimization.
+    </p>
+  </div>
+
+  {/* Arrow button */}
+  <a
+    href="https://rezumex.devtrivedi.me/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="ml-4 flex items-center justify-center w-12 h-12 rounded-full 
+               bg-black text-white 
+               transition duration-300 
+               hover:bg-white hover:text-black
+               border border-white/10"
+  >
+    <CallMadeIcon />
+  </a>
+
+</div>
       </div>
 
     </div>
